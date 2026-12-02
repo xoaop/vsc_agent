@@ -1,0 +1,140 @@
+{
+  "name": "vsc-agent",
+  "displayName": "VSC Agent",
+  "description": "A VSCode agent extension skeleton powered by the Claude Agent SDK",
+  "version": "0.0.1",
+  "publisher": "scutech",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "vscAgent.helloWorld",
+        "title": "VSC Agent: Hello World"
+      },
+      {
+        "command": "vscAgent.explainSelection",
+        "title": "VSC Agent: Explain Selection (Minimal Loop)"
+      },
+      {
+        "command": "vscAgent.conversations.new",
+        "title": "VSC Agent: New Conversation",
+        "icon": "$(add)"
+      },
+      {
+        "command": "vscAgent.conversations.open",
+        "title": "Open in Chat",
+        "icon": "$(comment-discussion)"
+      },
+      {
+        "command": "vscAgent.conversations.fork",
+        "title": "Fork Conversation",
+        "icon": "$(git-branch)"
+      },
+      {
+        "command": "vscAgent.conversations.delete",
+        "title": "Delete Conversation",
+        "icon": "$(trash)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "vscAgent.conversations.new",
+          "when": "view == vscAgent.conversations",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "vscAgent.conversations.open",
+          "when": "view == vscAgent.conversations && viewItem == vscAgent.conversation",
+          "group": "inline"
+        },
+        {
+          "command": "vscAgent.conversations.fork",
+          "when": "view == vscAgent.conversations && viewItem == vscAgent.conversation",
+          "group": "inline"
+        },
+        {
+          "command": "vscAgent.conversations.delete",
+          "when": "view == vscAgent.conversations && viewItem == vscAgent.conversation",
+          "group": "inline"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "vscAgent.conversations.open",
+          "when": "false"
+        },
+        {
+          "command": "vscAgent.conversations.fork",
+          "when": "false"
+        },
+        {
+          "command": "vscAgent.conversations.delete",
+          "when": "false"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "vscAgent",
+          "title": "VSC Agent",
+          "icon": "media/vsc-agent.svg"
+        }
+      ]
+    },
+    "views": {
+      "vscAgent": [
+        {
+          "id": "vscAgent.chat",
+          "name": "Chat",
+          "type": "webview"
+        },
+        {
+          "id": "vscAgent.conversations",
+          "name": "Conversations"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "vscAgent.conversations",
+        "contents": "No conversations yet.\n[New Conversation](command:vscAgent.conversations.new)"
+      }
+    ],
+    "configuration": {
+      "title": "VSC Agent",
+      "properties": {
+        "vscAgent.claudeCodeExecutable": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Absolute path to the Claude Code CLI executable. Leave empty to use `claude` found on `PATH`."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "typecheck": "tsc --noEmit",
+    "package": "npm run typecheck && node esbuild.js --production && vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "@types/vscode": "~1.90.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "^0.3.334"
+  }
+}
